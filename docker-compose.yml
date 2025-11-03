@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgres_financas
+    restart: always
+    ports:
+      - "5436:5432"
+    environment:
+     POSTGRES_DB: bd_financas
+     POSTGRES_USER: user_financas
+     POSTGRES_PASSWORD: pass_financas
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+volumes:
+  postgres_data:
